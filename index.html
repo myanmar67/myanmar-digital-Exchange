@@ -168,6 +168,7 @@
           <span id="syncStatus">Local</span>
         </p>
       </div>
+      <button id="reloadPublicBtn" class="btn">ဈေးပြန်ဆွဲမည်</button>
     </header>
 
     <nav class="tabs">
@@ -279,7 +280,7 @@
             <input id="binIdInput" type="text" />
           </div>
           <div>
-            <label>Master Key</label>
+            <label>Master Key (Push အတွက်)</label>
             <input id="binKeyInput" type="password" />
           </div>
         </div>
@@ -298,8 +299,12 @@
   <script>
     const _u = "admin@myanmardex.com";
     const _p = "Admin@123";
-    const STORAGE_KEY = "mde_gold_box_v2";
+    const STORAGE_KEY = "mde_gold_box_v3";
+
+    // လူတိုင်း ဈေးတူတူမြင်ရန် ကိုယ့် JSONBin Bin ID ကို ဒီမှာထည့်ပါ (ဥပမာ "67a1b2c3...")
     const PUBLIC_BIN_ID = "";
+    // Private Bin ဖြစ်လျှင်သာ Read Access Key ထည့်ပါ (Public Bin ဆိုလျှင် ဗလာထားပါ)
+    const PUBLIC_READ_KEY = "";
 
     const CURRENCY_BOXES = [
       { code: "USDT", title: "USDT ↔ MMK", buyKey: "USDT TO MMK Buy", buyLabel: "USDT TO MMK", sellKey: "MMK TO USDT Sell", sellLabel: "MMK TO USDT" },
@@ -476,7 +481,7 @@
       document.getElementById("fbInput").value = state.facebook || "";
       document.getElementById("tgInput").value = state.telegram || "";
       document.getElementById("rulesInput").value = state.rules || "";
-      document.getElementById("binIdInput").value = state.binId || "";
+      document.getElementById("binIdInput").value = state.binId || PUBLIC_BIN_ID || "";
       document.getElementById("binKeyInput").value = state.binKey || "";
     }
 
@@ -516,29 +521,47 @@
       }
     }
 
+    async function pullFromBin(binId, key, silent = false) {
+      if (!binId) return false;
+      const headers = key ? { "X-Master-Key": key } : {};
+      const res = await fetch(`https://api.jsonbin.io/v3/b/${binId}/latest`, { headers });
+      const data = await res.json();
+      if (res.ok && data.record) {
+        state.rates = { ...state.rates, ...(data.record.rates || {}) };
+        if (data.record.facebook) state.facebook = data.record.facebook;
+        if (data.record.telegram) state.telegram = data.record.telegram;
+        if (data.record.rules) state.rules = data.record.rules;
+        if (data.record.lastUpdated) state.lastUpdated = data.record.lastUpdated;
+        if (Array.isArray(data.record.history)) state.history = data.record.history;
+        saveState();
+        renderAll();
+        if (isAdminGateOpen() && !document.getElementById("editorBox").classList.contains("hidden")) {
+          renderAdminForm();
+        }
+        document.getElementById("syncStatus").textContent = "JSONBin Synced";
+        return true;
+      }
+      if (!silent) return false;
+      return false;
+    }
+
     async function autoPullPublicBin() {
-      const binId = state.binId || PUBLIC_BIN_ID;
+      const binId = PUBLIC_BIN_ID || state.binId;
       if (!binId) return;
       try {
-        const headers = state.binKey ? { "X-Master-Key": state.binKey } : {};
-        const res = await fetch(`https://api.jsonbin.io/v3/b/${binId}/latest`, { headers });
-        const data = await res.json();
-        if (res.ok && data.record) {
-          state.rates = { ...state.rates, ...(data.record.rates || {}) };
-          if (data.record.facebook) state.facebook = data.record.facebook;
-          if (data.record.telegram) state.telegram = data.record.telegram;
-          if (data.record.rules) state.rules = data.record.rules;
-          if (data.record.lastUpdated) state.lastUpdated = data.record.lastUpdated;
-          if (Array.isArray(data.record.history)) state.history = data.record.history;
-          saveState();
-          renderAll();
-          document.getElementById("syncStatus").textContent = "JSONBin Synced";
-        }
+        await pullFromBin(binId, PUBLIC_READ_KEY || state.binKey || "", true);
       } catch {}
     }
 
     document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => setTab(t.dataset.tab)));
     window.addEventListener("hashchange", applyAdminGate);
+
+    document.getElementById("reloadPublicBtn").addEventListener("click", async () => {
+      const status = document.getElementById("syncStatus");
+      status.textContent = "Syncing...";
+      await autoPullPublicBin();
+      if (status.textContent === "Syncing...") status.textContent = "Local";
+    });
 
     document.getElementById("loginBtn").addEventListener("click", () => {
       const email = document.getElementById("loginEmail").value.trim();
@@ -596,18 +619,23 @@
 
     document.getElementById("pushBtn").addEventListener("click", async () => {
       const msg = document.getElementById("adminMsg");
-      if (!state.binId || !state.binKey) return (msg.textContent = "Bin ID နဲ့ Master Key ထည့်ပါ။");
+      const binId = document.getElementById("binIdInput").value.trim() || state.binId;
+      const binKey = document.getElementById("binKeyInput").value.trim() || state.binKey;
+      if (!binId || !binKey) return (msg.textContent = "Bin ID နဲ့ Master Key ထည့်ပါ။");
+      state.binId = binId;
+      state.binKey = binKey;
+      saveState();
       try {
-        const res = await fetch(`https://api.jsonbin.io/v3/b/${state.binId}`, {
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${binId}`, {
           method: "PUT",
-          headers: { "Content-Type": "application/json", "X-Master-Key": state.binKey },
+          headers: { "Content-Type": "application/json", "X-Master-Key": binKey },
           body: JSON.stringify({
             rates: state.rates, facebook: state.facebook, telegram: state.telegram,
             rules: state.rules, lastUpdated: state.lastUpdated, history: state.history
           })
         });
         if (res.ok) {
-          msg.textContent = "JSONBin သို့ တင်ပြီးပါပြီ။";
+          msg.textContent = "JSONBin သို့ တင်ပြီးပါပြီ။ လူတိုင်း ဈေးအသစ်မြင်နိုင်ပါပြီ။";
           document.getElementById("syncStatus").textContent = "JSONBin Synced";
         } else msg.textContent = "JSONBin Push မအောင်မြင်ပါ။";
       } catch { msg.textContent = "Network error ဖြစ်နေပါသည်။"; }
@@ -615,23 +643,12 @@
 
     document.getElementById("pullBtn").addEventListener("click", async () => {
       const msg = document.getElementById("adminMsg");
-      if (!state.binId) return (msg.textContent = "Bin ID ထည့်ပါ။");
-      const headers = state.binKey ? { "X-Master-Key": state.binKey } : {};
+      const binId = document.getElementById("binIdInput").value.trim() || state.binId;
+      const binKey = document.getElementById("binKeyInput").value.trim() || state.binKey;
+      if (!binId) return (msg.textContent = "Bin ID ထည့်ပါ။");
       try {
-        const res = await fetch(`https://api.jsonbin.io/v3/b/${state.binId}/latest`, { headers });
-        const data = await res.json();
-        if (res.ok && data.record) {
-          state.rates = { ...state.rates, ...(data.record.rates || {}) };
-          state.facebook = data.record.facebook ?? state.facebook;
-          state.telegram = data.record.telegram ?? state.telegram;
-          state.rules = data.record.rules ?? state.rules;
-          state.lastUpdated = data.record.lastUpdated ?? state.lastUpdated;
-          state.history = Array.isArray(data.record.history) ? data.record.history : state.history;
-          saveState();
-          renderAll();
-          renderAdminForm();
-          msg.textContent = "JSONBin မှ ဆွဲယူပြီးပါပြီ။";
-        } else msg.textContent = "JSONBin Pull မအောင်မြင်ပါ။";
+        const ok = await pullFromBin(binId, binKey, false);
+        msg.textContent = ok ? "JSONBin မှ ဆွဲယူပြီးပါပြီ။" : "JSONBin Pull မအောင်မြင်ပါ။";
       } catch { msg.textContent = "Network error ဖြစ်နေပါသည်။"; }
     });
 
