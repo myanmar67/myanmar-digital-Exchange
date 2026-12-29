@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>မြန်မာ ဒစ်ဂျစ်တယ် ငွေလဲဘုတ်</title>
+  <title>Myanmar Digital Exchange  ငွေလဲစျေးနှုန်းများ</title>
   <style>
     :root {
       --bg: #070503;
@@ -11,9 +11,8 @@
       --panel-2: #1b150c;
       --gold: #d4af37;
       --gold-light: #ffe58f;
-      --gold-mid: #b88c1d;
       --gold-glow: rgba(212, 175, 55, 0.22);
-      --line: rgba(212, 175, 55, 0.32);
+      --line: rgba(212, 175, 55, 0.34);
       --line-hi: rgba(255, 229, 143, 0.72);
       --text: #fbf6e6;
       --muted: #cbb987;
@@ -29,31 +28,25 @@
         linear-gradient(180deg, #0b0804 0%, #050402 100%);
       color: var(--text);
       padding: 16px 13px 64px;
-      line-height: 1.65;
+      line-height: 1.6;
       font-variant-numeric: tabular-nums;
     }
-    .wrap { max-width: 980px; margin: 0 auto; }
+    .wrap { max-width: 1020px; margin: 0 auto; }
 
-    /* Traditional-inspired Gold Frame Header */
     .hero {
       position: relative;
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
       background: linear-gradient(145deg, #21190c, #0d0a05 65%, #191309);
       border: 1.5px solid var(--line-hi);
-      border-radius: 22px;
-      padding: 18px 20px;
-      margin-bottom: 14px;
+      border-radius: 22px; padding: 18px 20px; margin-bottom: 14px;
       box-shadow: 0 14px 40px rgba(0, 0, 0, 0.7), 0 0 28px rgba(212, 175, 55, 0.14);
     }
     .hero::before {
-      content: "";
-      position: absolute; inset: 5px;
-      border: 1px dashed rgba(255, 229, 143, 0.26);
-      border-radius: 17px;
-      pointer-events: none;
+      content: ""; position: absolute; inset: 5px;
+      border: 1px dashed rgba(255, 229, 143, 0.26); border-radius: 17px; pointer-events: none;
     }
     .hero-title {
-      margin: 0; font-size: 21px; font-weight: 800; letter-spacing: 0.4px;
+      margin: 0; font-size: 21px; font-weight: 800;
       background: linear-gradient(90deg, #fff3bd, #e2b83b, #fff0b3, #c6961d);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
@@ -66,23 +59,13 @@
       color: var(--gold-light); font-weight: 700; font-size: 13px; cursor: pointer;
     }
     .btn:hover { box-shadow: 0 0 16px var(--gold-glow); }
-    .btn.gold {
-      background: linear-gradient(135deg, #ffe58f, #d4af37 55%, #9e7412);
-      color: #161005; border: none;
-    }
-    .btn.danger {
-      background: rgba(190, 24, 93, 0.18); color: #fecdd3;
-      border: 1px solid rgba(251, 113, 133, 0.55);
-    }
+    .btn.gold { background: linear-gradient(135deg, #ffe58f, #d4af37 55%, #9e7412); color: #161005; border: none; }
+    .btn.danger { background: rgba(190, 24, 93, 0.18); color: #fecdd3; border: 1px solid rgba(251, 113, 133, 0.55); }
 
-    /* Navigation Tabs */
-    .tabs {
-      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
-    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .tab {
       padding: 10px 15px; border-radius: 13px;
-      border: 1px solid var(--line);
-      background: rgba(18, 14, 8, 0.92);
+      border: 1px solid var(--line); background: rgba(18, 14, 8, 0.92);
       color: var(--muted); font-weight: 700; font-size: 13.5px; cursor: pointer;
     }
     .tab.active {
@@ -94,18 +77,44 @@
     .panel { display: none; }
     .panel.active { display: block; }
 
-    /* 6 Pairs Grid */
-    .pairs-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 11px; margin-bottom: 14px;
+    /* 3 Square Currency Boxes */
+    .fx-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
     }
-    .pair-box {
-      background: linear-gradient(160deg, #1d160b, #0c0905);
-      border: 1px solid var(--line); border-radius: 17px; padding: 15px 17px;
-      box-shadow: inset 0 0 0 1px rgba(255, 229, 143, 0.06);
+    .fx-box {
+      background: linear-gradient(165deg, #1d160b, #0c0905);
+      border: 1.5px solid var(--line);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: inset 0 0 0 1px rgba(255, 229, 143, 0.08), 0 12px 28px rgba(0, 0, 0, 0.5);
     }
-    .pair-name { font-size: 13px; color: var(--muted); font-weight: 700; }
-    .pair-price { font-size: 23px; font-weight: 800; color: var(--gold-light); margin-top: 4px; }
+    .fx-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 10px; margin-bottom: 12px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.26);
+    }
+    .fx-currency { font-size: 18px; font-weight: 800; color: var(--gold-light); }
+    .fx-tag {
+      font-size: 11.5px; padding: 3px 9px; border-radius: 999px;
+      background: rgba(212, 175, 55, 0.14); color: var(--muted); border: 1px solid var(--line);
+    }
+    .bs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .bs-cell {
+      background: rgba(10, 8, 4, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .bs-label { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+    .bs-dir { font-size: 12px; color: var(--gold-light); font-weight: 700; margin-top: 2px; }
+    .bs-val { font-size: 20px; font-weight: 800; color: var(--gold-light); margin-top: 6px; }
 
     .card {
       background: linear-gradient(165deg, #171209, #0a0804);
@@ -140,9 +149,7 @@
     .contact-link.fb { background: rgba(30, 64, 175, 0.35); color: #dbeafe; }
     .contact-link.tg { background: rgba(3, 105, 161, 0.35); color: #e0f2fe; }
 
-    .crypto-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px;
-    }
+    .crypto-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
     .crypto-card, .hist-card {
       display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
       padding: 12px 14px; border-radius: 13px;
@@ -179,9 +186,9 @@
       <button id="adminTabBtn" class="tab hidden" data-tab="adminPanel">Admin Panel</button>
     </nav>
 
-    <!-- 1. Admin ရောင်းဝယ်ဈေး (6 Pairs + Calculator) -->
+    <!-- 1. Admin ရောင်းဝယ်ဈေး (3 Square Boxes: Buy / Sell) -->
     <section id="ratesPanel" class="panel active">
-      <div id="ratesGrid" class="pairs-grid"></div>
+      <div id="fxBoxes" class="fx-grid"></div>
 
       <div class="card">
         <h3>ငွေလဲ တွက်ချက်စက်</h3>
@@ -199,7 +206,7 @@
       </div>
     </section>
 
-    <!-- 2. Crypto Live (All Coins) -->
+    <!-- 2. Crypto Live -->
     <section id="cryptoPanel" class="panel">
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
@@ -240,7 +247,7 @@
       </div>
     </section>
 
-    <!-- 6. Admin Panel (Hidden until clicked) -->
+    <!-- 6. Admin Panel -->
     <section id="adminPanel" class="panel">
       <div id="loginBox" class="card">
         <h3>Admin Login</h3>
@@ -256,11 +263,11 @@
 
       <div id="editorBox" class="card hidden">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-          <h3 style="margin:0;border:none;padding:0;">Admin ဈေးပြင်ဆင်ရန်</h3>
+          <h3 style="margin:0;border:none;padding:0;">Admin ဈေးပြင်ဆင်ရန် (Buy / Sell)</h3>
           <button id="logoutBtn" class="btn danger">ထွက်မည်</button>
         </div>
 
-        <div id="rateInputs" class="row-2"></div>
+        <div id="rateInputs" class="fx-grid" style="margin-top:12px;"></div>
 
         <h4 style="margin-top:16px;">Facebook Page &amp; Telegram Link</h4>
         <div class="row-2">
@@ -284,7 +291,7 @@
             <input id="binIdInput" type="text" placeholder="JSONBin ID" />
           </div>
           <div>
-            <label>Master Key (Save/Push အတွက်)</label>
+            <label>Master Key</label>
             <input id="binKeyInput" type="password" placeholder="X-Master-Key" />
           </div>
         </div>
@@ -303,33 +310,49 @@
   <script>
     const ADMIN_EMAIL = "admin@myanmardex.com";
     const ADMIN_PASS = "Admin@123";
-    const STORAGE_KEY = "mde_gold_my_v1";
-
-    // လူတိုင်း ဈေးတူတူမြင်စေချင်ရင် အောက်ပါ PUBLIC_BIN_ID မှာ ကိုယ့် JSONBin ID ထည့်ထားနိုင်သည်
+    const STORAGE_KEY = "mde_gold_box_v1";
     const PUBLIC_BIN_ID = "";
 
-    const PAIRS_ORDER = [
-      "USDT MMK",
-      "MMK USDT",
-      "GBP MMK",
-      "MMK GBP",
-      "THB MMK",
-      "MMK THB"
+    const CURRENCY_BOXES = [
+      {
+        code: "USDT",
+        title: "USDT ↔ MMK",
+        buyKey: "USDT TO MMK Buy",
+        buyLabel: "USDT TO MMK",
+        sellKey: "MMK TO USDT Sell",
+        sellLabel: "MMK TO USDT"
+      },
+      {
+        code: "GBP",
+        title: "GBP ↔ MMK",
+        buyKey: "GBP TO MMK Buy",
+        buyLabel: "GBP TO MMK",
+        sellKey: "MMK TO GBP Sell",
+        sellLabel: "MMK TO GBP"
+      },
+      {
+        code: "THB",
+        title: "THB ↔ MMK",
+        buyKey: "THB TO MMK Buy",
+        buyLabel: "THB TO MMK",
+        sellKey: "MMK TO THB Sell",
+        sellLabel: "MMK TO THB"
+      }
     ];
 
     const DEFAULT_STATE = {
       rates: {
-        "USDT MMK": 4500,
-        "MMK USDT": 0.00022,
-        "GBP MMK": 5650,
-        "MMK GBP": 0.00018,
-        "THB MMK": 132,
-        "MMK THB": 0.00758
+        "USDT TO MMK Buy": 4500,
+        "MMK TO USDT Sell": 0.00022,
+        "GBP TO MMK Buy": 5650,
+        "MMK TO GBP Sell": 0.00018,
+        "THB TO MMK Buy": 132,
+        "MMK TO THB Sell": 0.00758
       },
       facebook: "https://facebook.com",
       telegram: "https://t.me",
       rules:
-        "၁။ ငွေလွှဲမီ လက်ရှိဖော်ပြထားသော ဈေးနှုန်းကို သေချာစစ်ဆေးပါ။\n" +
+        "၁။ ငွေလွှဲမီ လက်ရှိဖော်ပြထားသော Buy / Sell ဈေးနှုန်းကို သေချာစစ်ဆေးပါ။\n" +
         "၂။ Admin မှ အတည်ပြုပြီးမှသာ ငွေလွှဲမှုပြုလုပ်ပါ။\n" +
         "၃။ မှားယွင်းမှုမရှိစေရန် Screenshot အထောက်အထား မှန်ကန်စွာ ပေးပို့ပါ။",
       lastUpdated: "မပြင်ဆင်ရသေးပါ",
@@ -346,14 +369,10 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return structuredClone(DEFAULT_STATE);
         const p = JSON.parse(raw);
-        const rates = {};
-        PAIRS_ORDER.forEach(k => {
-          rates[k] = p.rates && p.rates[k] !== undefined ? p.rates[k] : DEFAULT_STATE.rates[k];
-        });
         return {
           ...structuredClone(DEFAULT_STATE),
           ...p,
-          rates,
+          rates: { ...DEFAULT_STATE.rates, ...(p.rates || {}) },
           history: Array.isArray(p.history) ? p.history : []
         };
       } catch {
@@ -381,26 +400,47 @@
     }
 
     function renderAll() {
-      const grid = document.getElementById("ratesGrid");
+      const fxBoxes = document.getElementById("fxBoxes");
       const sel = document.getElementById("calcPair");
       const prev = sel.value;
-      grid.innerHTML = "";
+      fxBoxes.innerHTML = "";
       sel.innerHTML = "";
 
-      PAIRS_ORDER.forEach(pair => {
-        const rate = state.rates[pair];
-        const card = document.createElement("div");
-        card.className = "pair-box";
-        card.innerHTML = `<div class="pair-name">${pair}</div><div class="pair-price">${fmtNum(rate)}</div>`;
-        grid.appendChild(card);
+      CURRENCY_BOXES.forEach(box => {
+        const buyRate = state.rates[box.buyKey];
+        const sellRate = state.rates[box.sellKey];
 
-        const opt = document.createElement("option");
-        opt.value = pair;
-        opt.textContent = pair;
-        sel.appendChild(opt);
+        const el = document.createElement("div");
+        el.className = "fx-box";
+        el.innerHTML = `
+          <div class="fx-head">
+            <span class="fx-currency">${box.title}</span>
+            <span class="fx-tag">${box.code}</span>
+          </div>
+          <div class="bs-grid">
+            <div class="bs-cell">
+              <div class="bs-label">BUY</div>
+              <div class="bs-dir">${box.buyLabel}</div>
+              <div class="bs-val">${fmtNum(buyRate)}</div>
+            </div>
+            <div class="bs-cell">
+              <div class="bs-label">SELL</div>
+              <div class="bs-dir">${box.sellLabel}</div>
+              <div class="bs-val">${fmtNum(sellRate)}</div>
+            </div>
+          </div>
+        `;
+        fxBoxes.appendChild(el);
+
+        [box.buyKey, box.sellKey].forEach(k => {
+          const opt = document.createElement("option");
+          opt.value = k;
+          opt.textContent = k;
+          sel.appendChild(opt);
+        });
       });
 
-      if (prev && PAIRS_ORDER.includes(prev)) sel.value = prev;
+      if (prev && state.rates[prev] !== undefined) sel.value = prev;
       updateCalc();
 
       document.getElementById("lastUpdated").textContent = state.lastUpdated || "-";
@@ -434,10 +474,17 @@
     function renderAdminForm() {
       const box = document.getElementById("rateInputs");
       box.innerHTML = "";
-      PAIRS_ORDER.forEach(pair => {
-        const d = document.createElement("div");
-        d.innerHTML = `<label>${pair}</label><input type="number" step="any" data-pair="${pair}" value="${state.rates[pair]}" />`;
-        box.appendChild(d);
+      CURRENCY_BOXES.forEach(c => {
+        const el = document.createElement("div");
+        el.className = "fx-box";
+        el.innerHTML = `
+          <div class="fx-head"><span class="fx-currency">${c.title}</span></div>
+          <label>${c.buyKey}</label>
+          <input type="number" step="any" data-pair="${c.buyKey}" value="${state.rates[c.buyKey]}" />
+          <label>${c.sellKey}</label>
+          <input type="number" step="any" data-pair="${c.sellKey}" value="${state.rates[c.sellKey]}" />
+        `;
+        box.appendChild(el);
       });
       document.getElementById("fbInput").value = state.facebook || "";
       document.getElementById("tgInput").value = state.telegram || "";
@@ -450,21 +497,11 @@
       const box = document.getElementById("cryptoGrid");
       box.innerHTML = `<div class="muted">လက်ရှိ Crypto ဈေးများ ဆွဲယူနေပါသည်...</div>`;
       const coins = [
-        ["bitcoin", "BTC", "Bitcoin"],
-        ["ethereum", "ETH", "Ethereum"],
-        ["tether", "USDT", "Tether"],
-        ["binancecoin", "BNB", "BNB"],
-        ["solana", "SOL", "Solana"],
-        ["ripple", "XRP", "XRP"],
-        ["dogecoin", "DOGE", "Dogecoin"],
-        ["cardano", "ADA", "Cardano"],
-        ["tron", "TRX", "TRON"],
-        ["the-open-network", "TON", "Toncoin"],
-        ["litecoin", "LTC", "Litecoin"],
-        ["avalanche-2", "AVAX", "Avalanche"],
-        ["polkadot", "DOT", "Polkadot"],
-        ["chainlink", "LINK", "Chainlink"],
-        ["sui", "SUI", "Sui"]
+        ["bitcoin", "BTC", "Bitcoin"], ["ethereum", "ETH", "Ethereum"], ["tether", "USDT", "Tether"],
+        ["binancecoin", "BNB", "BNB"], ["solana", "SOL", "Solana"], ["ripple", "XRP", "XRP"],
+        ["dogecoin", "DOGE", "Dogecoin"], ["cardano", "ADA", "Cardano"], ["tron", "TRX", "TRON"],
+        ["the-open-network", "TON", "Toncoin"], ["litecoin", "LTC", "Litecoin"], ["avalanche-2", "AVAX", "Avalanche"],
+        ["polkadot", "DOT", "Polkadot"], ["chainlink", "LINK", "Chainlink"], ["sui", "SUI", "Sui"]
       ];
       try {
         const ids = coins.map(c => c[0]).join(",");
@@ -488,7 +525,7 @@
         }).join("");
         cryptoLoaded = true;
       } catch {
-        box.innerHTML = `<div class="err">Live ဈေးဆွဲယူ၍ မရပါ။ ခဏနေ ဈေးပြန်ဆွဲမည် နှိပ်ပါ။</div>`;
+        box.innerHTML = `<div class="err">Live ဈေးဆွဲယူ၍ မရပါ။ ဈေးပြန်ဆွဲမည် နှိပ်ပါ။</div>`;
       }
     }
 
@@ -500,11 +537,7 @@
         const res = await fetch(`https://api.jsonbin.io/v3/b/${binId}/latest`, { headers });
         const data = await res.json();
         if (res.ok && data.record) {
-          PAIRS_ORDER.forEach(k => {
-            if (data.record.rates && data.record.rates[k] !== undefined) {
-              state.rates[k] = data.record.rates[k];
-            }
-          });
+          state.rates = { ...state.rates, ...(data.record.rates || {}) };
           if (data.record.facebook) state.facebook = data.record.facebook;
           if (data.record.telegram) state.telegram = data.record.telegram;
           if (data.record.rules) state.rules = data.record.rules;
@@ -514,9 +547,7 @@
           renderAll();
           document.getElementById("syncStatus").textContent = "JSONBin Synced";
         }
-      } catch {
-        // Offline / fallback to local
-      }
+      } catch {}
     }
 
     document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => setTab(t.dataset.tab)));
@@ -568,7 +599,7 @@
       saveState();
       renderAll();
       document.getElementById("adminMsg").textContent = changed > 0
-        ? `သိမ်းဆည်းပြီးပါပြီ (${changed} ခု ပြောင်းလဲမှု မှတ်တမ်းတင်ထားသည်)။ လူတိုင်းမြင်ရန် JSONBin သို့ တင်မည် ကို နှိပ်ပါ။`
+        ? `သိမ်းဆည်းပြီးပါပြီ (${changed} ခု ပြောင်းလဲမှု မှတ်တမ်းတင်ထားသည်)။`
         : "သိမ်းဆည်းပြီးပါပြီ။";
     });
 
@@ -592,11 +623,9 @@
           })
         });
         if (res.ok) {
-          msg.textContent = "JSONBin သို့ တင်ပြီးပါပြီ။ လူတိုင်း ဈေးအသစ်မြင်နိုင်ပါပြီ။";
+          msg.textContent = "JSONBin သို့ တင်ပြီးပါပြီ။";
           document.getElementById("syncStatus").textContent = "JSONBin Synced";
-        } else {
-          msg.textContent = "JSONBin Push မအောင်မြင်ပါ။";
-        }
+        } else msg.textContent = "JSONBin Push မအောင်မြင်ပါ။";
       } catch { msg.textContent = "Network error ဖြစ်နေပါသည်။"; }
     });
 
@@ -608,9 +637,7 @@
         const res = await fetch(`https://api.jsonbin.io/v3/b/${state.binId}/latest`, { headers });
         const data = await res.json();
         if (res.ok && data.record) {
-          PAIRS_ORDER.forEach(k => {
-            if (data.record.rates && data.record.rates[k] !== undefined) state.rates[k] = data.record.rates[k];
-          });
+          state.rates = { ...state.rates, ...(data.record.rates || {}) };
           state.facebook = data.record.facebook ?? state.facebook;
           state.telegram = data.record.telegram ?? state.telegram;
           state.rules = data.record.rules ?? state.rules;
