@@ -1,0 +1,640 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Myanmar Digital Exchange · Rates &amp; Live Crypto</title>
+  <style>
+    :root {
+      --bg-dark: #06080c;
+      --bg-card: #0f131c;
+      --bg-elevated: #161c29;
+      --gold: #d4af37;
+      --gold-bright: #f7d972;
+      --gold-dim: rgba(212, 175, 55, 0.14);
+      --border: rgba(212, 175, 55, 0.3);
+      --border-strong: rgba(247, 217, 114, 0.58);
+      --text: #f8fafc;
+      --muted: #9aa7b8;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 50% -5%, rgba(247, 217, 114, 0.15), transparent 45%),
+        var(--bg-dark);
+      color: var(--text);
+      padding: 16px 14px 56px;
+      line-height: 1.55;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wrap { max-width: 840px; margin: 0 auto; }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: linear-gradient(145deg, rgba(24, 30, 44, 0.98), rgba(10, 13, 20, 0.99));
+      border: 1.5px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #fff2b2, #e5be46, #f8df85);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .sub { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); }
+
+    .btn {
+      padding: 9px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--gold-bright);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn.gold {
+      background: linear-gradient(135deg, #fff0a6, #d4af37);
+      color: #090b10;
+      border-color: #fff0a6;
+    }
+
+    .btn.danger {
+      border-color: rgba(239, 68, 68, 0.55);
+      background: var(--danger-bg);
+      color: #fca5a5;
+    }
+
+    .section {
+      background: linear-gradient(165deg, rgba(19, 24, 36, 0.98), rgba(11, 14, 21, 0.99));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .sec-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      margin: 0;
+    }
+
+    .stamp {
+      font-size: 12px;
+      color: var(--gold-bright);
+      background: var(--gold-dim);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    /* 6 PAIRS GRID */
+    .pairs-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .pairs-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .pair-card {
+      background: linear-gradient(145deg, #171e2d, #0e121b);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 15px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .pair-card.active {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 2px rgba(247, 217, 114, 0.22);
+    }
+
+    .pair-code { font-size: 16px; font-weight: 800; color: var(--gold-bright); }
+    .pair-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .pair-rate { text-align: right; font-size: 18px; font-weight: 800; color: var(--text); }
+    .pair-unit { font-size: 11.5px; color: var(--gold-bright); }
+
+    /* CALCULATOR */
+    .calc-box {
+      margin-top: 14px;
+      background: rgba(8, 11, 17, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .row-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    label {
+      display: block;
+      font-size: 12.5px;
+      color: #d2dce8;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1px solid rgba(212, 175, 55, 0.26);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .calc-result {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--gold-dim);
+      border: 1px solid var(--border-strong);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    /* CRYPTO LIVE */
+    .crypto-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    @media (min-width: 560px) {
+      .crypto-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .coin-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #171d2b, #10141e);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .coin-sym { color: var(--muted); font-size: 12px; margin-left: 5px; }
+    .coin-price { text-align: right; font-weight: 800; color: var(--gold-bright); }
+    .up { color: var(--success); font-size: 12px; }
+    .down { color: var(--danger); font-size: 12px; }
+
+    /* ADMIN MODAL / PANEL */
+    .admin-panel {
+      display: none;
+      background: linear-gradient(165deg, rgba(24, 30, 46, 0.99), rgba(10, 13, 20, 0.99));
+      border: 1.5px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .admin-panel.show { display: block; }
+
+    .err {
+      color: #fca5a5;
+      background: var(--danger-bg);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    .err.show { display: block; }
+    .muted { color: var(--muted); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- HEADER -->
+    <div class="topbar">
+      <div>
+        <h1 class="title">MYANMAR DIGITAL EXCHANGE</h1>
+        <p class="sub">Login မလိုဘဲ ဈေးနှုန်းများနှင့် Crypto Live Price ကြည့်ရှုရန်</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn" onclick="loadCryptoLive()">Crypto Refresh</button>
+        <button type="button" class="btn gold" id="adminToggleBtn" onclick="toggleAdminBox()">Admin ဈေးပြင်ရန်</button>
+      </div>
+    </div>
+
+    <!-- ADMIN LOGIN / EDITOR (ONLY FOR OWNER) -->
+    <div class="admin-panel" id="adminPanel">
+      <div id="adminLoginBox">
+        <div class="sec-title" style="margin-bottom:10px;">Owner Admin Login (ဈေးနှုန်း ပြင်ရန်သာ)</div>
+        <div class="row-2">
+          <div>
+            <label for="admEmail">Admin Email</label>
+            <input type="email" id="admEmail" placeholder="admin@myanmardex.com" />
+          </div>
+          <div>
+            <label for="admPass">Password</label>
+            <input type="password" id="admPass" placeholder="Password" />
+          </div>
+        </div>
+        <div class="err" id="admErr"></div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn gold" onclick="loginAdmin()">Login ဝင်မည်</button>
+          <button type="button" class="btn" onclick="toggleAdminBox()">ပိတ်မည်</button>
+        </div>
+      </div>
+
+      <div id="adminEditorBox" style="display:none;">
+        <div class="sec-head">
+          <div class="sec-title">ကျွန်ုပ်ဆီမှာ ရနိုင်တဲ့ ဈေးနှုန်းများ ပြင်ရန် (6 Pairs)</div>
+          <button type="button" class="btn danger" onclick="logoutAdmin()">Logout</button>
+        </div>
+
+        <div class="row-2">
+          <div>
+            <label for="r_usdt_mmk">USDT → MMK (1 USDT = ? MMK)</label>
+            <input type="number" step="any" id="r_usdt_mmk" />
+          </div>
+          <div>
+            <label for="r_mmk_usdt">MMK → USDT (1 USDT = ? MMK)</label>
+            <input type="number" step="any" id="r_mmk_usdt" />
+          </div>
+          <div>
+            <label for="r_gbp_mmk">GBP → MMK (1 GBP = ? MMK)</label>
+            <input type="number" step="any" id="r_gbp_mmk" />
+          </div>
+          <div>
+            <label for="r_mmk_gbp">MMK → GBP (1 GBP = ? MMK)</label>
+            <input type="number" step="any" id="r_mmk_gbp" />
+          </div>
+          <div>
+            <label for="r_thb_mmk">THB → MMK (1 THB = ? MMK)</label>
+            <input type="number" step="any" id="r_thb_mmk" />
+          </div>
+          <div>
+            <label for="r_mmk_thb">MMK → THB (1 THB = ? MMK)</label>
+            <input type="number" step="any" id="r_mmk_thb" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div>
+            <label for="syncBinId">JSONBin Bin ID (Optional · စက်အားလုံးတူရန်)</label>
+            <input type="text" id="syncBinId" placeholder="Bin ID" />
+          </div>
+          <div>
+            <label for="syncMasterKey">JSONBin X-Master-Key (Optional)</label>
+            <input type="text" id="syncMasterKey" placeholder="$2a$10$..." />
+          </div>
+        </div>
+
+        <button type="button" class="btn gold" style="width:100%;" onclick="saveRates()">ဈေးနှုန်းများ သိမ်းဆည်းမည်</button>
+        <p class="muted" id="syncStatus" style="margin:8px 0 0;"></p>
+      </div>
+    </div>
+
+    <!-- 6 AVAILABLE PAIRS -->
+    <div class="section">
+      <div class="sec-head">
+        <h2 class="sec-title">ကျွန်ုပ်ဆီမှာ ရနိုင်တဲ့ ဈေးနှုန်းများ</h2>
+        <span class="stamp" id="rateStamp">Direct Rates</span>
+      </div>
+
+      <div class="pairs-grid" id="pairsGrid"></div>
+
+      <div class="calc-box">
+        <div class="row-2">
+          <div>
+            <label for="calcPair">တွက်ချက်မည့် အတွဲ</label>
+            <select id="calcPair" onchange="calcAmount()">
+              <option value="USDT_MMK">USDT → MMK</option>
+              <option value="MMK_USDT">MMK → USDT</option>
+              <option value="GBP_MMK">GBP → MMK</option>
+              <option value="MMK_GBP">MMK → GBP</option>
+              <option value="THB_MMK">THB → MMK</option>
+              <option value="MMK_THB">MMK → THB</option>
+            </select>
+          </div>
+          <div>
+            <label for="calcInput">ပမာဏ ထည့်ပါ</label>
+            <input type="number" step="any" id="calcInput" value="1000" oninput="calcAmount()" />
+          </div>
+        </div>
+        <div class="calc-result" id="calcResult">ရရှိမည့် ပမာဏ: -</div>
+      </div>
+    </div>
+
+    <!-- CRYPTO LIVE MARKET -->
+    <div class="section">
+      <div class="sec-head">
+        <h2 class="sec-title">Crypto Live Market</h2>
+        <span class="stamp" id="cryptoStatus">Loading...</span>
+      </div>
+      <div class="crypto-grid" id="cryptoGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_EMAIL = "admin@myanmardex.com";
+    const ADMIN_PASS = "Admin@123";
+    const STORAGE_KEY = "mde_public_rates_v1";
+    const ADMIN_SESSION_KEY = "mde_owner_auth_v1";
+
+    const DEFAULT_RATES = {
+      USDT_MMK: 4550,
+      MMK_USDT: 4650,
+      GBP_MMK: 6775,
+      MMK_GBP: 6990,
+      THB_MMK: 152.67,
+      MMK_THB: 157.48,
+      syncBinId: "",
+      syncMasterKey: "",
+      updatedAt: ""
+    };
+
+    const COINS = [
+      { id: "bitcoin", sym: "BTC", name: "Bitcoin", usd: 92000, chg: 1.4 },
+      { id: "tether", sym: "USDT", name: "Tether", usd: 1.0, chg: 0.01 },
+      { id: "ethereum", sym: "ETH", name: "Ethereum", usd: 3150, chg: 2.1 },
+      { id: "solana", sym: "SOL", name: "Solana", usd: 185, chg: 3.4 },
+      { id: "binancecoin", sym: "BNB", name: "BNB", usd: 640, chg: 0.9 },
+      { id: "ripple", sym: "XRP", name: "XRP", usd: 1.45, chg: -0.6 },
+      { id: "tron", sym: "TRX", name: "TRON", usd: 0.24, chg: 0.7 },
+      { id: "toncoin", sym: "TON", name: "Toncoin", usd: 5.2, chg: 1.2 }
+    ];
+
+    let selectedPair = "USDT_MMK";
+
+    function getRates() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...DEFAULT_RATES, ...JSON.parse(raw) } : { ...DEFAULT_RATES };
+      } catch (e) {
+        return { ...DEFAULT_RATES };
+      }
+    }
+
+    function setRates(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function isOwnerLoggedIn() {
+      return sessionStorage.getItem(ADMIN_SESSION_KEY) === "1";
+    }
+
+    function toggleAdminBox() {
+      const panel = document.getElementById("adminPanel");
+      const show = !panel.classList.contains("show");
+      panel.classList.toggle("show", show);
+      if (show) syncAdminBox();
+    }
+
+    function syncAdminBox() {
+      const logged = isOwnerLoggedIn();
+      document.getElementById("adminLoginBox").style.display = logged ? "none" : "block";
+      document.getElementById("adminEditorBox").style.display = logged ? "block" : "none";
+      document.getElementById("admErr").classList.remove("show");
+      if (logged) {
+        const r = getRates();
+        document.getElementById("r_usdt_mmk").value = r.USDT_MMK;
+        document.getElementById("r_mmk_usdt").value = r.MMK_USDT;
+        document.getElementById("r_gbp_mmk").value = r.GBP_MMK;
+        document.getElementById("r_mmk_gbp").value = r.MMK_GBP;
+        document.getElementById("r_thb_mmk").value = r.THB_MMK;
+        document.getElementById("r_mmk_thb").value = r.MMK_THB;
+        document.getElementById("syncBinId").value = r.syncBinId || "";
+        document.getElementById("syncMasterKey").value = r.syncMasterKey || "";
+      }
+    }
+
+    function loginAdmin() {
+      const email = document.getElementById("admEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("admPass").value;
+      const err = document.getElementById("admErr");
+      if (email === ADMIN_EMAIL && pass === ADMIN_PASS) {
+        sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
+        document.getElementById("admPass").value = "";
+        syncAdminBox();
+      } else {
+        err.textContent = "Admin Email သို့မဟုတ် Password မှားယွင်းနေပါသည်။";
+        err.classList.add("show");
+      }
+    }
+
+    function logoutAdmin() {
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      syncAdminBox();
+    }
+
+    async function saveRates() {
+      if (!isOwnerLoggedIn()) return;
+      const prev = getRates();
+      const next = {
+        USDT_MMK: parseFloat(document.getElementById("r_usdt_mmk").value) || prev.USDT_MMK,
+        MMK_USDT: parseFloat(document.getElementById("r_mmk_usdt").value) || prev.MMK_USDT,
+        GBP_MMK: parseFloat(document.getElementById("r_gbp_mmk").value) || prev.GBP_MMK,
+        MMK_GBP: parseFloat(document.getElementById("r_mmk_gbp").value) || prev.MMK_GBP,
+        THB_MMK: parseFloat(document.getElementById("r_thb_mmk").value) || prev.THB_MMK,
+        MMK_THB: parseFloat(document.getElementById("r_mmk_thb").value) || prev.MMK_THB,
+        syncBinId: document.getElementById("syncBinId").value.trim(),
+        syncMasterKey: document.getElementById("syncMasterKey").value.trim(),
+        updatedAt: new Date().toLocaleString()
+      };
+
+      setRates(next);
+      renderPairs();
+      calcAmount();
+
+      const statusEl = document.getElementById("syncStatus");
+      if (next.syncBinId) {
+        try {
+          const headers = { "Content-Type": "application/json" };
+          if (next.syncMasterKey) headers["X-Master-Key"] = next.syncMasterKey;
+          const res = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(next.syncBinId)}`, {
+            method: "PUT",
+            headers,
+            body: JSON.stringify({ rates: next })
+          });
+          statusEl.textContent = res.ok
+            ? "သိမ်းဆည်းပြီးပါပြီ (Cloud Sync OK) ✅"
+            : `Local သိမ်းပြီးပါပြီ (Cloud HTTP ${res.status})`;
+        } catch (e) {
+          statusEl.textContent = "Local သိမ်းပြီးပါပြီ (Cloud ချိတ်မရပါ)";
+        }
+      } else {
+        statusEl.textContent = "သိမ်းဆည်းပြီးပါပြီ ✅";
+      }
+    }
+
+    async function pullCloudRatesIfConfigured() {
+      const r = getRates();
+      if (!r.syncBinId) return;
+      try {
+        const headers = { "Content-Type": "application/json" };
+        if (r.syncMasterKey) headers["X-Master-Key"] = r.syncMasterKey;
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(r.syncBinId)}/latest`, { headers });
+        if (!res.ok) return;
+        const json = await res.json();
+        const cloudRates = json && json.record && json.record.rates;
+        if (cloudRates) {
+          setRates({ ...r, ...cloudRates, syncBinId: r.syncBinId, syncMasterKey: r.syncMasterKey });
+          renderPairs();
+          calcAmount();
+        }
+      } catch (e) {}
+    }
+
+    function renderPairs() {
+      const r = getRates();
+      const cards = [
+        { key: "USDT_MMK", title: "USDT MMK", desc: "USDT ရောင်းလျှင် MMK", val: r.USDT_MMK, unit: "MMK / 1 USDT" },
+        { key: "MMK_USDT", title: "MMK USDT", desc: "MMK ဖြင့် USDT ယူလျှင်", val: r.MMK_USDT, unit: "MMK / 1 USDT" },
+        { key: "GBP_MMK", title: "GBP MMK", desc: "GBP ရောင်းလျှင် MMK", val: r.GBP_MMK, unit: "MMK / 1 GBP" },
+        { key: "MMK_GBP", title: "MMK GBP", desc: "MMK ဖြင့် GBP ယူလျှင်", val: r.MMK_GBP, unit: "MMK / 1 GBP" },
+        { key: "THB_MMK", title: "THB MMK", desc: "THB ရောင်းလျှင် MMK", val: r.THB_MMK, unit: "MMK / 1 THB" },
+        { key: "MMK_THB", title: "MMK THB", desc: "MMK ဖြင့် THB ယူလျှင်", val: r.MMK_THB, unit: "MMK / 1 THB" }
+      ];
+
+      document.getElementById("pairsGrid").innerHTML = cards.map(c => `
+        <div class="pair-card ${selectedPair === c.key ? "active" : ""}" onclick="selectPair('${c.key}')">
+          <div>
+            <div class="pair-code">${c.title}</div>
+            <div class="pair-desc">${c.desc}</div>
+          </div>
+          <div>
+            <div class="pair-rate">${Number(c.val).toLocaleString()}</div>
+            <div class="pair-unit">${c.unit}</div>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("rateStamp").textContent = r.updatedAt ? `Updated: ${r.updatedAt}` : "Direct Rates";
+    }
+
+    function selectPair(key) {
+      selectedPair = key;
+      document.getElementById("calcPair").value = key;
+      renderPairs();
+      calcAmount();
+    }
+
+    function calcAmount() {
+      const r = getRates();
+      const pair = document.getElementById("calcPair").value;
+      const amt = parseFloat(document.getElementById("calcInput").value) || 0;
+      const out = document.getElementById("calcResult");
+
+      const map = {
+        USDT_MMK: { val: amt * r.USDT_MMK, unit: "MMK" },
+        MMK_USDT: { val: r.MMK_USDT ? amt / r.MMK_USDT : 0, unit: "USDT" },
+        GBP_MMK: { val: amt * r.GBP_MMK, unit: "MMK" },
+        MMK_GBP: { val: r.MMK_GBP ? amt / r.MMK_GBP : 0, unit: "GBP" },
+        THB_MMK: { val: amt * r.THB_MMK, unit: "MMK" },
+        MMK_THB: { val: r.MMK_THB ? amt / r.MMK_THB : 0, unit: "THB" }
+      };
+
+      const item = map[pair];
+      const formatted = item.unit === "MMK"
+        ? Number(item.val).toLocaleString(undefined, { maximumFractionDigits: 0 })
+        : Number(item.val).toLocaleString(undefined, { maximumFractionDigits: 2 });
+
+      out.textContent = `ရရှိမည့် ပမာဏ: ${formatted} ${item.unit}`;
+    }
+
+    function renderCrypto(priceMap, label) {
+      document.getElementById("cryptoStatus").textContent = label;
+      document.getElementById("cryptoGrid").innerHTML = COINS.map(c => {
+        const entry = priceMap[c.id] || { usd: c.usd, chg: c.chg };
+        const chg = Number(entry.chg || 0);
+        const cls = chg >= 0 ? "up" : "down";
+        const sign = chg >= 0 ? "+" : "";
+        const price = entry.usd >= 1
+          ? "$" + Number(entry.usd).toLocaleString(undefined, { maximumFractionDigits: 2 })
+          : "$" + Number(entry.usd).toLocaleString(undefined, { maximumFractionDigits: 4 });
+        return `
+          <div class="coin-card">
+            <div><strong>${c.name}</strong><span class="coin-sym">${c.sym}</span></div>
+            <div class="coin-price">
+              <div>${price}</div>
+              <div class="${cls}">${sign}${chg.toFixed(2)}%</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function loadCryptoLive() {
+      const fallback = {};
+      COINS.forEach(c => { fallback[c.id] = { usd: c.usd, chg: c.chg }; });
+      renderCrypto(fallback, "Updating...");
+
+      const ids = COINS.map(c => c.id).join(",");
+      try {
+        const res = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${encodeURIComponent(ids)}&vs_currencies=usd&include_24hr_change=true`);
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        const live = {};
+        COINS.forEach(c => {
+          live[c.id] = data[c.id]
+            ? { usd: data[c.id].usd, chg: data[c.id].usd_24h_change || 0 }
+            : { usd: c.usd, chg: c.chg };
+        });
+        renderCrypto(live, "CoinGecko Live");
+      } catch (e) {
+        renderCrypto(fallback, "Reference Rate");
+      }
+    }
+
+    renderPairs();
+    calcAmount();
+    loadCryptoLive();
+    pullCloudRatesIfConfigured();
+  </script>
+</body>
+</html>
