@@ -3,184 +3,269 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Myanmar Digital Exchange</title>
+  <title>မြန်မာ ဒစ်ဂျစ်တယ် ငွေလဲဘုတ်</title>
   <style>
     :root {
-      --bg: #0b1020;
-      --card: #131b33;
-      --card-2: #192444;
-      --text: #eef2ff;
-      --muted: #9aa7cc;
-      --accent: #38bdf8;
-      --accent-2: #22c55e;
-      --danger: #ef4444;
-      --border: rgba(255,255,255,0.1);
+      --bg: #070503;
+      --panel: #120e08;
+      --panel-2: #1b150c;
+      --gold: #d4af37;
+      --gold-light: #ffe58f;
+      --gold-mid: #b88c1d;
+      --gold-glow: rgba(212, 175, 55, 0.22);
+      --line: rgba(212, 175, 55, 0.32);
+      --line-hi: rgba(255, 229, 143, 0.72);
+      --text: #fbf6e6;
+      --muted: #cbb987;
+      --up: #34d399;
+      --down: #fb7185;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      font-family: "Pyidaungsu", "Noto Sans Myanmar", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(ellipse at 50% -10%, rgba(255, 229, 143, 0.22), transparent 52%),
+        linear-gradient(180deg, #0b0804 0%, #050402 100%);
       color: var(--text);
-      line-height: 1.5;
+      padding: 16px 13px 64px;
+      line-height: 1.65;
+      font-variant-numeric: tabular-nums;
     }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 16px; }
-    header {
-      display: flex; flex-wrap: wrap; gap: 12px;
-      justify-content: space-between; align-items: center;
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 14px 16px; margin-bottom: 14px;
+    .wrap { max-width: 980px; margin: 0 auto; }
+
+    /* Traditional-inspired Gold Frame Header */
+    .hero {
+      position: relative;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+      background: linear-gradient(145deg, #21190c, #0d0a05 65%, #191309);
+      border: 1.5px solid var(--line-hi);
+      border-radius: 22px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.7), 0 0 28px rgba(212, 175, 55, 0.14);
     }
-    .brand h1 { margin: 0; font-size: 1.15rem; }
-    .brand p { margin: 2px 0 0; color: var(--muted); font-size: 0.85rem; }
-    .nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .tab-btn, .btn {
-      border: 1px solid var(--border); background: var(--card-2);
-      color: var(--text); padding: 9px 14px; border-radius: 10px;
-      cursor: pointer; font-weight: 600; font-size: 0.9rem;
+    .hero::before {
+      content: "";
+      position: absolute; inset: 5px;
+      border: 1px dashed rgba(255, 229, 143, 0.26);
+      border-radius: 17px;
+      pointer-events: none;
     }
-    .tab-btn.active {
-      background: var(--accent); color: #04101d; border-color: transparent;
+    .hero-title {
+      margin: 0; font-size: 21px; font-weight: 800; letter-spacing: 0.4px;
+      background: linear-gradient(90deg, #fff3bd, #e2b83b, #fff0b3, #c6961d);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .btn.primary { background: var(--accent-2); color: #06210f; border: none; }
-    .btn.danger { background: var(--danger); color: #fff; border: none; }
+    .hero-sub { margin: 4px 0 0; font-size: 12.5px; color: var(--muted); }
+
+    .btn {
+      padding: 10px 15px; border-radius: 12px;
+      border: 1px solid var(--line-hi);
+      background: linear-gradient(180deg, #241b0d, #130e07);
+      color: var(--gold-light); font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .btn:hover { box-shadow: 0 0 16px var(--gold-glow); }
+    .btn.gold {
+      background: linear-gradient(135deg, #ffe58f, #d4af37 55%, #9e7412);
+      color: #161005; border: none;
+    }
+    .btn.danger {
+      background: rgba(190, 24, 93, 0.18); color: #fecdd3;
+      border: 1px solid rgba(251, 113, 133, 0.55);
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
+    }
+    .tab {
+      padding: 10px 15px; border-radius: 13px;
+      border: 1px solid var(--line);
+      background: rgba(18, 14, 8, 0.92);
+      color: var(--muted); font-weight: 700; font-size: 13.5px; cursor: pointer;
+    }
+    .tab.active {
+      color: var(--gold-light); border-color: var(--line-hi);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.28), rgba(158, 116, 18, 0.1));
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.18);
+    }
+
     .panel { display: none; }
     .panel.active { display: block; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+
+    /* 6 Pairs Grid */
+    .pairs-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 11px; margin-bottom: 14px;
+    }
+    .pair-box {
+      background: linear-gradient(160deg, #1d160b, #0c0905);
+      border: 1px solid var(--line); border-radius: 17px; padding: 15px 17px;
+      box-shadow: inset 0 0 0 1px rgba(255, 229, 143, 0.06);
+    }
+    .pair-name { font-size: 13px; color: var(--muted); font-weight: 700; }
+    .pair-price { font-size: 23px; font-weight: 800; color: var(--gold-light); margin-top: 4px; }
+
     .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 14px; margin-bottom: 12px;
+      background: linear-gradient(165deg, #171209, #0a0804);
+      border: 1px solid var(--line); border-radius: 18px; padding: 17px; margin-bottom: 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
     }
-    .pair-title { color: var(--muted); font-size: 0.85rem; }
-    .rate-val { font-size: 1.45rem; font-weight: 700; margin-top: 4px; color: var(--accent); }
-    .contact-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
-    a.link-btn {
-      display: inline-block; text-decoration: none;
-      padding: 10px 14px; border-radius: 10px; font-weight: 600;
-      background: #1d4ed8; color: #fff;
+    .card h3, .card h4 {
+      margin: 0 0 10px; color: var(--gold-light); font-size: 15.5px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.18); padding-bottom: 6px;
     }
-    a.link-btn.tg { background: #0284c7; }
-    label { display: block; font-size: 0.85rem; color: var(--muted); margin: 8px 0 4px; }
-    input, textarea, select {
-      width: 100%; padding: 10px; border-radius: 10px;
-      border: 1px solid var(--border); background: #0c1326; color: var(--text);
+
+    .row-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 11px; }
+    label { display: block; font-size: 12.5px; color: var(--muted); margin: 10px 0 4px; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 12px;
+      border: 1px solid var(--line); background: #070503; color: var(--text); font-size: 14px;
     }
-    textarea { min-height: 140px; resize: vertical; }
-    .row-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
-    .crypto-item, .history-item {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      flex-wrap: wrap; padding: 11px 12px; border-radius: 10px;
-      background: var(--card-2); margin-bottom: 8px;
+    textarea { min-height: 145px; resize: vertical; }
+
+    .calc-out {
+      margin-top: 12px; padding: 12px 15px; border-radius: 13px;
+      background: rgba(212, 175, 55, 0.13); border: 1px solid var(--line-hi);
+      font-size: 21px; font-weight: 800; color: var(--gold-light);
     }
-    .history-time { color: var(--muted); font-size: 0.8rem; }
-    .rules-box { white-space: pre-line; color: var(--text); }
-    .msg { margin-top: 8px; font-size: 0.9rem; color: var(--accent-2); }
+
+    .contact-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .contact-link {
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+      padding: 11px 16px; border-radius: 13px; font-weight: 700; font-size: 14px;
+      border: 1px solid var(--line-hi);
+    }
+    .contact-link.fb { background: rgba(30, 64, 175, 0.35); color: #dbeafe; }
+    .contact-link.tg { background: rgba(3, 105, 161, 0.35); color: #e0f2fe; }
+
+    .crypto-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px;
+    }
+    .crypto-card, .hist-card {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 12px 14px; border-radius: 13px;
+      background: var(--panel-2); border: 1px solid rgba(212, 175, 55, 0.22);
+    }
+    .up { color: var(--up); font-size: 12px; font-weight: 700; }
+    .down { color: var(--down); font-size: 12px; font-weight: 700; }
+    .muted { color: var(--muted); font-size: 12.5px; }
+    .rules-text { white-space: pre-line; font-size: 14.5px; color: var(--text); }
+    .msg { margin-top: 10px; font-size: 13px; color: var(--up); }
+    .err { margin-top: 10px; font-size: 13px; color: var(--down); }
     .hidden { display: none; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header>
-      <div class="brand">
-        <h1>Myanmar Digital Exchange</h1>
-        <p>Public Rate Board &amp; Admin Control · နောက်ဆုံးပြင်ဆင်ချိန်: <span id="lastUpdated">-</span></p>
-      </div>
+    <header class="hero">
       <div>
-        <button id="adminToggleBtn" class="btn">Admin ဈေးပြင်ရန်</button>
+        <h1 class="hero-title">မြန်မာ ဒစ်ဂျစ်တယ် ငွေလဲဘုတ်</h1>
+        <p class="hero-sub">
+          နောက်ဆုံးပြင်ဆင်ချိန်: <strong id="lastUpdated">-</strong> ·
+          <span id="syncStatus">Local</span>
+        </p>
       </div>
+      <button id="openAdminBtn" class="btn">Admin ဈေးပြင်ရန်</button>
     </header>
 
-    <nav class="nav-tabs">
-      <button class="tab-btn active" data-tab="ratesTab">ရောင်းဝယ်ဈေး (6 Pairs)</button>
-      <button class="tab-btn" data-tab="cryptoTab">Crypto Live</button>
-      <button class="tab-btn" data-tab="historyTab">ဈေးပြောင်းလဲမှု မှတ်တမ်း</button>
-      <button class="tab-btn" data-tab="rulesTab">စည်းကမ်းများ</button>
-      <button id="adminTabBtn" class="tab-btn hidden" data-tab="adminTab">Admin Panel</button>
+    <nav class="tabs">
+      <button class="tab active" data-tab="ratesPanel">Admin ရောင်းဝယ်ဈေး</button>
+      <button class="tab" data-tab="cryptoPanel">Crypto Live</button>
+      <button class="tab" data-tab="rulesPanel">စည်းကမ်းချက်</button>
+      <button class="tab" data-tab="contactPanel">ဆက်သွယ်ရန်</button>
+      <button class="tab" data-tab="historyPanel">ဈေးမှတ်တမ်း</button>
+      <button id="adminTabBtn" class="tab hidden" data-tab="adminPanel">Admin Panel</button>
     </nav>
 
-    <!-- 1. Rates & Contact Tab -->
-    <section id="ratesTab" class="panel active">
-      <div id="pairGrid" class="grid"></div>
+    <!-- 1. Admin ရောင်းဝယ်ဈေး (6 Pairs + Calculator) -->
+    <section id="ratesPanel" class="panel active">
+      <div id="ratesGrid" class="pairs-grid"></div>
 
       <div class="card">
-        <h3>Calculator</h3>
+        <h3>ငွေလဲ တွက်ချက်စက်</h3>
         <div class="row-2">
           <div>
-            <label>Pair ရွေးပါ</label>
+            <label>အတွဲ ရွေးပါ</label>
             <select id="calcPair"></select>
           </div>
           <div>
             <label>ပမာဏ ထည့်ပါ</label>
-            <input id="calcAmount" type="number" value="100" step="any" />
+            <input id="calcAmount" type="number" step="any" value="100" />
           </div>
         </div>
-        <div id="calcResult" class="rate-val" style="margin-top:12px;">0</div>
+        <div id="calcOut" class="calc-out">0</div>
       </div>
+    </section>
 
+    <!-- 2. Crypto Live (All Coins) -->
+    <section id="cryptoPanel" class="panel">
       <div class="card">
-        <h3>Admin ဆီ အရောင်းအဝယ် ဆက်သွယ်ရန်</h3>
-        <div class="contact-bar">
-          <a id="fbLinkBtn" class="link-btn" href="#" target="_blank" rel="noopener">Facebook မှ ဆက်သွယ်ရန်</a>
-          <a id="tgLinkBtn" class="link-btn tg" href="#" target="_blank" rel="noopener">Telegram မှ ဆက်သွယ်ရန်</a>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+          <h3 style="margin:0;border:none;padding:0;">Crypto Live လက်ရှိဈေးများ (CoinGecko)</h3>
+          <button id="refreshCryptoBtn" class="btn gold">ဈေးပြန်ဆွဲမည်</button>
+        </div>
+        <div id="cryptoGrid" class="crypto-grid">
+          <div class="muted">Crypto Live Tab ကို နှိပ်ပြီး ဈေးများ ဆွဲယူနေပါသည်...</div>
         </div>
       </div>
     </section>
 
-    <!-- 2. Separate Crypto Live Tab -->
-    <section id="cryptoTab" class="panel">
+    <!-- 3. စည်းကမ်းချက် -->
+    <section id="rulesPanel" class="panel">
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-          <h3 style="margin:0;">Crypto Live Market</h3>
-          <button id="refreshCryptoBtn" class="btn primary">Refresh Prices</button>
+        <h3>စည်းကမ်းချက်များ</h3>
+        <div id="rulesView" class="rules-text"></div>
+      </div>
+    </section>
+
+    <!-- 4. ဆက်သွယ်ရန် -->
+    <section id="contactPanel" class="panel">
+      <div class="card">
+        <h3>Admin ကို ဆက်သွယ်ရန်</h3>
+        <p class="muted">အရောင်းအဝယ်နှင့် သိလိုသည်များအတွက် အောက်ပါ Page / Telegram မှ တိုက်ရိုက်ဆက်သွယ်နိုင်ပါသည်။</p>
+        <div class="contact-row">
+          <a id="fbLink" class="contact-link fb" href="#" target="_blank" rel="noopener">Facebook Page</a>
+          <a id="tgLink" class="contact-link tg" href="#" target="_blank" rel="noopener">Telegram</a>
         </div>
-        <p style="color:var(--muted);font-size:0.85rem;">ဒီ Tab ကို နှိပ်မှ Live Crypto ဈေးများကို သီးသန့် ခေါ်ယူပြသပါသည်။</p>
-        <div id="cryptoList">Loading...</div>
       </div>
     </section>
 
-    <!-- 3. Rate Change History Tab -->
-    <section id="historyTab" class="panel">
+    <!-- 5. ဈေးပြောင်းလဲမှု မှတ်တမ်း -->
+    <section id="historyPanel" class="panel">
       <div class="card">
-        <h3>Admin ဈေးပြောင်းလဲမှု မှတ်တမ်း</h3>
-        <p style="color:var(--muted);font-size:0.85rem;">Admin မှ ဈေးပြင်ပြီး သိမ်းလိုက်သမျှ အချိန်နဲ့တကွ ပြသပေးပါသည်။</p>
-        <div id="historyList"></div>
+        <h3>Admin ပြောင်းလဲခဲ့သော ဈေးမှတ်တမ်း</h3>
+        <div id="historyView" style="display:grid;gap:8px;"></div>
       </div>
     </section>
 
-    <!-- 4. Rules Tab -->
-    <section id="rulesTab" class="panel">
-      <div class="card">
-        <h3>အရောင်းအဝယ် စည်းကမ်းများ</h3>
-        <div id="rulesDisplay" class="rules-box"></div>
-      </div>
-    </section>
-
-    <!-- 5. Admin Login & Editor Tab -->
-    <section id="adminTab" class="panel">
-      <div id="loginCard" class="card">
+    <!-- 6. Admin Panel (Hidden until clicked) -->
+    <section id="adminPanel" class="panel">
+      <div id="loginBox" class="card">
         <h3>Admin Login</h3>
         <label>Email</label>
-        <input id="adminEmail" type="email" placeholder="admin@myanmardex.com" />
+        <input id="loginEmail" type="email" placeholder="admin@myanmardex.com" />
         <label>Password</label>
-        <input id="adminPass" type="password" placeholder="Admin@123" />
-        <div style="margin-top:12px;">
-          <button id="loginBtn" class="btn primary">Login</button>
+        <input id="loginPass" type="password" placeholder="Admin@123" />
+        <div class="contact-row">
+          <button id="loginBtn" class="btn gold">ဝင်ရောက်မည်</button>
         </div>
-        <div id="loginMsg" class="msg" style="color:var(--danger);"></div>
+        <div id="loginErr" class="err"></div>
       </div>
 
-      <div id="editorCard" class="card hidden">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-          <h3 style="margin:0;">Admin ရောင်းဝယ်ဈေး &amp; Settings</h3>
-          <button id="logoutBtn" class="btn danger">Logout</button>
+      <div id="editorBox" class="card hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <h3 style="margin:0;border:none;padding:0;">Admin ဈေးပြင်ဆင်ရန်</h3>
+          <button id="logoutBtn" class="btn danger">ထွက်မည်</button>
         </div>
 
-        <div id="adminRateInputs" class="row-2" style="margin-top:10px;"></div>
+        <div id="rateInputs" class="row-2"></div>
 
-        <h4 style="margin-top:18px;">Admin ဆက်သွယ်ရန် Link များ</h4>
+        <h4 style="margin-top:16px;">Facebook Page &amp; Telegram Link</h4>
         <div class="row-2">
           <div>
-            <label>Facebook Link</label>
+            <label>Facebook Page Link</label>
             <input id="fbInput" type="url" placeholder="https://facebook.com/yourpage" />
           </div>
           <div>
@@ -189,28 +274,28 @@
           </div>
         </div>
 
-        <h4 style="margin-top:18px;">စည်းကမ်းများ (စိတ်ကြိုက်ပြင်ရန်)</h4>
+        <h4 style="margin-top:16px;">စည်းကမ်းချက် ပြင်ရန်</h4>
         <textarea id="rulesInput"></textarea>
 
-        <h4 style="margin-top:18px;">JSONBin Sync (Optional)</h4>
+        <h4 style="margin-top:16px;">လူတိုင်း ဈေးအသစ်မြင်ရန် JSONBin Sync</h4>
         <div class="row-2">
           <div>
             <label>Bin ID</label>
             <input id="binIdInput" type="text" placeholder="JSONBin ID" />
           </div>
           <div>
-            <label>Master Key</label>
+            <label>Master Key (Save/Push အတွက်)</label>
             <input id="binKeyInput" type="password" placeholder="X-Master-Key" />
           </div>
         </div>
 
-        <div class="contact-bar" style="margin-top:14px;">
-          <button id="saveAllBtn" class="btn primary">သိမ်းဆည်းမည်</button>
-          <button id="pushBinBtn" class="btn">JSONBin သို့ တင်မည်</button>
-          <button id="pullBinBtn" class="btn">JSONBin မှ ဆွဲယူမည်</button>
-          <button id="clearHistoryBtn" class="btn danger">မှတ်တမ်းရှင်းမည်</button>
+        <div class="contact-row">
+          <button id="saveBtn" class="btn gold">သိမ်းဆည်းမည်</button>
+          <button id="pushBtn" class="btn">JSONBin သို့ တင်မည်</button>
+          <button id="pullBtn" class="btn">JSONBin မှ ဆွဲယူမည်</button>
+          <button id="clearHistBtn" class="btn danger">မှတ်တမ်းရှင်းမည်</button>
         </div>
-        <div id="saveMsg" class="msg"></div>
+        <div id="adminMsg" class="msg"></div>
       </div>
     </section>
   </div>
@@ -218,42 +303,58 @@
   <script>
     const ADMIN_EMAIL = "admin@myanmardex.com";
     const ADMIN_PASS = "Admin@123";
-    const STORAGE_KEY = "mde_state_v2";
+    const STORAGE_KEY = "mde_gold_my_v1";
+
+    // လူတိုင်း ဈေးတူတူမြင်စေချင်ရင် အောက်ပါ PUBLIC_BIN_ID မှာ ကိုယ့် JSONBin ID ထည့်ထားနိုင်သည်
+    const PUBLIC_BIN_ID = "";
+
+    const PAIRS_ORDER = [
+      "USDT MMK",
+      "MMK USDT",
+      "GBP MMK",
+      "MMK GBP",
+      "THB MMK",
+      "MMK THB"
+    ];
 
     const DEFAULT_STATE = {
       rates: {
-        "USDT/MMK": 4500,
-        "MMK/USDT": 0.000222,
-        "GBP/MMK": 5600,
-        "MMK/GBP": 0.000178,
-        "THB/MMK": 130,
-        "MMK/THB": 0.00769
+        "USDT MMK": 4500,
+        "MMK USDT": 0.00022,
+        "GBP MMK": 5650,
+        "MMK GBP": 0.00018,
+        "THB MMK": 132,
+        "MMK THB": 0.00758
       },
       facebook: "https://facebook.com",
       telegram: "https://t.me",
       rules:
-        "၁။ ငွေလွှဲမီ လက်ရှိ ရောင်းဝယ်ဈေးကို သေချာစစ်ဆေးပါ။\n" +
+        "၁။ ငွေလွှဲမီ လက်ရှိဖော်ပြထားသော ဈေးနှုန်းကို သေချာစစ်ဆေးပါ။\n" +
         "၂။ Admin မှ အတည်ပြုပြီးမှသာ ငွေလွှဲမှုပြုလုပ်ပါ။\n" +
-        "၃။ လိမ်လည်မှု/မှားယွင်းလွှဲမှုများအတွက် Screenshot အထောက်အထား ပြသရပါမည်။",
+        "၃။ မှားယွင်းမှုမရှိစေရန် Screenshot အထောက်အထား မှန်ကန်စွာ ပေးပို့ပါ။",
       lastUpdated: "မပြင်ဆင်ရသေးပါ",
       history: [],
-      binId: "",
+      binId: PUBLIC_BIN_ID,
       binKey: ""
     };
 
     let state = loadState();
-    let cryptoLoadedOnce = false;
+    let cryptoLoaded = false;
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return structuredClone(DEFAULT_STATE);
-        const parsed = JSON.parse(raw);
+        const p = JSON.parse(raw);
+        const rates = {};
+        PAIRS_ORDER.forEach(k => {
+          rates[k] = p.rates && p.rates[k] !== undefined ? p.rates[k] : DEFAULT_STATE.rates[k];
+        });
         return {
           ...structuredClone(DEFAULT_STATE),
-          ...parsed,
-          rates: { ...DEFAULT_STATE.rates, ...(parsed.rates || {}) },
-          history: Array.isArray(parsed.history) ? parsed.history : []
+          ...p,
+          rates,
+          history: Array.isArray(p.history) ? p.history : []
         };
       } catch {
         return structuredClone(DEFAULT_STATE);
@@ -264,82 +365,79 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    function switchTab(tabId) {
-      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      document.getElementById(tabId)?.classList.add("active");
-      document.querySelector(`.tab-btn[data-tab="${tabId}"]`)?.classList.add("active");
-      if (tabId === "cryptoTab" && !cryptoLoadedOnce) {
-        fetchCrypto();
-      }
+    function fmtNum(v) {
+      const n = Number(v) || 0;
+      if (n === 0) return "0";
+      if (n < 1) return n.toFixed(5);
+      return n.toLocaleString(undefined, { maximumFractionDigits: 2 });
     }
 
-    function renderPublic() {
-      const grid = document.getElementById("pairGrid");
-      const calcSelect = document.getElementById("calcPair");
-      const prevPair = calcSelect.value;
+    function setTab(id) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      document.getElementById(id)?.classList.add("active");
+      document.querySelector(`.tab[data-tab="${id}"]`)?.classList.add("active");
+      if (id === "cryptoPanel" && !cryptoLoaded) fetchCrypto();
+    }
 
+    function renderAll() {
+      const grid = document.getElementById("ratesGrid");
+      const sel = document.getElementById("calcPair");
+      const prev = sel.value;
       grid.innerHTML = "";
-      calcSelect.innerHTML = "";
+      sel.innerHTML = "";
 
-      Object.entries(state.rates).forEach(([pair, rate]) => {
-        const div = document.createElement("div");
-        div.className = "card";
-        div.innerHTML = `<div class="pair-title">${pair}</div><div class="rate-val">${rate}</div>`;
-        grid.appendChild(div);
+      PAIRS_ORDER.forEach(pair => {
+        const rate = state.rates[pair];
+        const card = document.createElement("div");
+        card.className = "pair-box";
+        card.innerHTML = `<div class="pair-name">${pair}</div><div class="pair-price">${fmtNum(rate)}</div>`;
+        grid.appendChild(card);
 
         const opt = document.createElement("option");
         opt.value = pair;
         opt.textContent = pair;
-        calcSelect.appendChild(opt);
+        sel.appendChild(opt);
       });
 
-      if (prevPair && state.rates[prevPair] !== undefined) calcSelect.value = prevPair;
+      if (prev && PAIRS_ORDER.includes(prev)) sel.value = prev;
       updateCalc();
 
-      document.getElementById("fbLinkBtn").href = state.facebook || "#";
-      document.getElementById("tgLinkBtn").href = state.telegram || "#";
-      document.getElementById("rulesDisplay").textContent = state.rules;
       document.getElementById("lastUpdated").textContent = state.lastUpdated || "-";
-
+      document.getElementById("fbLink").href = state.facebook || "#";
+      document.getElementById("tgLink").href = state.telegram || "#";
+      document.getElementById("rulesView").textContent = state.rules || "";
       renderHistory();
     }
 
     function renderHistory() {
-      const box = document.getElementById("historyList");
+      const box = document.getElementById("historyView");
       if (!state.history.length) {
-        box.innerHTML = `<div class="history-item"><span>ဈေးပြောင်းလဲမှု မှတ်တမ်း မရှိသေးပါ။</span></div>`;
+        box.innerHTML = `<div class="hist-card"><span class="muted">ဈေးပြောင်းလဲမှု မှတ်တမ်း မရှိသေးပါ။</span></div>`;
         return;
       }
-      box.innerHTML = state.history
-        .map(item => `
-          <div class="history-item">
-            <div>
-              <strong>${item.pair}</strong>: ${item.oldRate} → <span style="color:var(--accent-2);font-weight:700;">${item.newRate}</span>
-            </div>
-            <div class="history-time">${item.time}</div>
-          </div>
-        `)
-        .join("");
+      box.innerHTML = state.history.map(h => `
+        <div class="hist-card">
+          <div><strong>${h.pair}</strong>: ${fmtNum(h.oldRate)} → <span class="up">${fmtNum(h.newRate)}</span></div>
+          <div class="muted">${h.time}</div>
+        </div>
+      `).join("");
     }
 
     function updateCalc() {
       const pair = document.getElementById("calcPair").value;
       const amt = parseFloat(document.getElementById("calcAmount").value) || 0;
       const rate = parseFloat(state.rates[pair]) || 0;
-      document.getElementById("calcResult").textContent = (amt * rate).toLocaleString();
+      document.getElementById("calcOut").textContent = fmtNum(amt * rate);
     }
 
-    function renderAdminInputs() {
-      const box = document.getElementById("adminRateInputs");
+    function renderAdminForm() {
+      const box = document.getElementById("rateInputs");
       box.innerHTML = "";
-      Object.entries(state.rates).forEach(([pair, rate]) => {
-        const wrap = document.createElement("div");
-        wrap.innerHTML = `
-          <label>${pair}</label>
-          <input type="number" step="any" data-pair="${pair}" value="${rate}" />
-        `;
-        box.appendChild(wrap);
+      PAIRS_ORDER.forEach(pair => {
+        const d = document.createElement("div");
+        d.innerHTML = `<label>${pair}</label><input type="number" step="any" data-pair="${pair}" value="${state.rates[pair]}" />`;
+        box.appendChild(d);
       });
       document.getElementById("fbInput").value = state.facebook || "";
       document.getElementById("tgInput").value = state.telegram || "";
@@ -349,161 +447,189 @@
     }
 
     async function fetchCrypto() {
-      const list = document.getElementById("cryptoList");
-      list.innerHTML = "Loading live prices...";
+      const box = document.getElementById("cryptoGrid");
+      box.innerHTML = `<div class="muted">လက်ရှိ Crypto ဈေးများ ဆွဲယူနေပါသည်...</div>`;
+      const coins = [
+        ["bitcoin", "BTC", "Bitcoin"],
+        ["ethereum", "ETH", "Ethereum"],
+        ["tether", "USDT", "Tether"],
+        ["binancecoin", "BNB", "BNB"],
+        ["solana", "SOL", "Solana"],
+        ["ripple", "XRP", "XRP"],
+        ["dogecoin", "DOGE", "Dogecoin"],
+        ["cardano", "ADA", "Cardano"],
+        ["tron", "TRX", "TRON"],
+        ["the-open-network", "TON", "Toncoin"],
+        ["litecoin", "LTC", "Litecoin"],
+        ["avalanche-2", "AVAX", "Avalanche"],
+        ["polkadot", "DOT", "Polkadot"],
+        ["chainlink", "LINK", "Chainlink"],
+        ["sui", "SUI", "Sui"]
+      ];
       try {
-        const res = await fetch(
-          "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,tether,binancecoin,solana&vs_currencies=usd"
-        );
-        const data = await res.json();
-        const items = [
-          ["Bitcoin (BTC)", data.bitcoin?.usd],
-          ["Ethereum (ETH)", data.ethereum?.usd],
-          ["Tether (USDT)", data.tether?.usd],
-          ["BNB", data.binancecoin?.usd],
-          ["Solana (SOL)", data.solana?.usd]
-        ];
-        list.innerHTML = items
-          .map(([name, price]) =>
-            `<div class="crypto-item"><strong>${name}</strong><span>$${price ?? "-"}</span></div>`
-          )
-          .join("");
-        cryptoLoadedOnce = true;
+        const ids = coins.map(c => c[0]).join(",");
+        const res = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd&include_24hr_change=true`);
+        const d = await res.json();
+        box.innerHTML = coins.map(([id, sym, name]) => {
+          const item = d[id] || {};
+          const price = item.usd != null ? `$${Number(item.usd).toLocaleString()}` : "-";
+          const chg = Number(item.usd_24h_change || 0);
+          const cls = chg >= 0 ? "up" : "down";
+          const sign = chg >= 0 ? "+" : "";
+          return `
+            <div class="crypto-card">
+              <div><strong>${sym}</strong> <span class="muted">${name}</span></div>
+              <div style="text-align:right;">
+                <div style="font-weight:800;color:var(--gold-light);">${price}</div>
+                <div class="${cls}">${sign}${chg.toFixed(2)}%</div>
+              </div>
+            </div>
+          `;
+        }).join("");
+        cryptoLoaded = true;
       } catch {
-        list.innerHTML = "Live price ခေါ်ယူမရပါ။ ခဏနေ Refresh ပြန်နှိပ်ပါ။";
+        box.innerHTML = `<div class="err">Live ဈေးဆွဲယူ၍ မရပါ။ ခဏနေ ဈေးပြန်ဆွဲမည် နှိပ်ပါ။</div>`;
       }
     }
 
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-    });
+    async function autoPullPublicBin() {
+      const binId = state.binId || PUBLIC_BIN_ID;
+      if (!binId) return;
+      try {
+        const headers = state.binKey ? { "X-Master-Key": state.binKey } : {};
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${binId}/latest`, { headers });
+        const data = await res.json();
+        if (res.ok && data.record) {
+          PAIRS_ORDER.forEach(k => {
+            if (data.record.rates && data.record.rates[k] !== undefined) {
+              state.rates[k] = data.record.rates[k];
+            }
+          });
+          if (data.record.facebook) state.facebook = data.record.facebook;
+          if (data.record.telegram) state.telegram = data.record.telegram;
+          if (data.record.rules) state.rules = data.record.rules;
+          if (data.record.lastUpdated) state.lastUpdated = data.record.lastUpdated;
+          if (Array.isArray(data.record.history)) state.history = data.record.history;
+          saveState();
+          renderAll();
+          document.getElementById("syncStatus").textContent = "JSONBin Synced";
+        }
+      } catch {
+        // Offline / fallback to local
+      }
+    }
 
-    document.getElementById("adminToggleBtn").addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => setTab(t.dataset.tab)));
+    document.getElementById("openAdminBtn").addEventListener("click", () => {
       document.getElementById("adminTabBtn").classList.remove("hidden");
-      switchTab("adminTab");
+      setTab("adminPanel");
     });
 
     document.getElementById("loginBtn").addEventListener("click", () => {
-      const email = document.getElementById("adminEmail").value.trim();
-      const pass = document.getElementById("adminPass").value;
-      const msg = document.getElementById("loginMsg");
+      const email = document.getElementById("loginEmail").value.trim();
+      const pass = document.getElementById("loginPass").value;
+      const err = document.getElementById("loginErr");
       if (email === ADMIN_EMAIL && pass === ADMIN_PASS) {
-        msg.textContent = "";
-        document.getElementById("loginCard").classList.add("hidden");
-        document.getElementById("editorCard").classList.remove("hidden");
-        renderAdminInputs();
+        err.textContent = "";
+        document.getElementById("loginBox").classList.add("hidden");
+        document.getElementById("editorBox").classList.remove("hidden");
+        renderAdminForm();
       } else {
-        msg.textContent = "Email သို့မဟုတ် Password မှားယွင်းနေပါသည်။";
+        err.textContent = "Email သို့မဟုတ် Password မှားယွင်းနေပါသည်။";
       }
     });
 
     document.getElementById("logoutBtn").addEventListener("click", () => {
-      document.getElementById("editorCard").classList.add("hidden");
-      document.getElementById("loginCard").classList.remove("hidden");
-      switchTab("ratesTab");
+      document.getElementById("editorBox").classList.add("hidden");
+      document.getElementById("loginBox").classList.remove("hidden");
+      setTab("ratesPanel");
     });
 
-    document.getElementById("saveAllBtn").addEventListener("click", () => {
+    document.getElementById("saveBtn").addEventListener("click", () => {
       const now = new Date().toLocaleString();
-      let changedCount = 0;
-
-      document.querySelectorAll("#adminRateInputs input[data-pair]").forEach(inp => {
+      let changed = 0;
+      document.querySelectorAll("#rateInputs input[data-pair]").forEach(inp => {
         const pair = inp.dataset.pair;
         const oldRate = state.rates[pair];
         const newRate = parseFloat(inp.value) || 0;
         if (newRate !== oldRate) {
           state.history.unshift({ pair, oldRate, newRate, time: now });
-          changedCount++;
+          changed++;
         }
         state.rates[pair] = newRate;
       });
-
-      state.history = state.history.slice(0, 15);
+      state.history = state.history.slice(0, 30);
       state.lastUpdated = now;
       state.facebook = document.getElementById("fbInput").value.trim();
       state.telegram = document.getElementById("tgInput").value.trim();
       state.rules = document.getElementById("rulesInput").value;
       state.binId = document.getElementById("binIdInput").value.trim();
       state.binKey = document.getElementById("binKeyInput").value.trim();
-
       saveState();
-      renderPublic();
-      document.getElementById("saveMsg").textContent =
-        changedCount > 0
-          ? `သိမ်းဆည်းပြီးပါပြီ။ ဈေး ${changedCount} ခု ပြောင်းလဲမှုကို မှတ်တမ်းတင်ထားပါသည်။`
-          : "သိမ်းဆည်းပြီးပါပြီ။";
+      renderAll();
+      document.getElementById("adminMsg").textContent = changed > 0
+        ? `သိမ်းဆည်းပြီးပါပြီ (${changed} ခု ပြောင်းလဲမှု မှတ်တမ်းတင်ထားသည်)။ လူတိုင်းမြင်ရန် JSONBin သို့ တင်မည် ကို နှိပ်ပါ။`
+        : "သိမ်းဆည်းပြီးပါပြီ။";
     });
 
-    document.getElementById("clearHistoryBtn").addEventListener("click", () => {
+    document.getElementById("clearHistBtn").addEventListener("click", () => {
       state.history = [];
       saveState();
       renderHistory();
-      document.getElementById("saveMsg").textContent = "မှတ်တမ်းရှင်းပြီးပါပြီ။";
+      document.getElementById("adminMsg").textContent = "မှတ်တမ်းရှင်းပြီးပါပြီ။";
     });
 
-    document.getElementById("pushBinBtn").addEventListener("click", async () => {
-      const msg = document.getElementById("saveMsg");
-      if (!state.binId || !state.binKey) {
-        msg.textContent = "Bin ID နဲ့ Master Key အရင်ထည့်ပါ။";
-        return;
-      }
+    document.getElementById("pushBtn").addEventListener("click", async () => {
+      const msg = document.getElementById("adminMsg");
+      if (!state.binId || !state.binKey) return (msg.textContent = "Bin ID နဲ့ Master Key အရင်ထည့်ပါ။");
       try {
         const res = await fetch(`https://api.jsonbin.io/v3/b/${state.binId}`, {
           method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-            "X-Master-Key": state.binKey
-          },
+          headers: { "Content-Type": "application/json", "X-Master-Key": state.binKey },
           body: JSON.stringify({
-            rates: state.rates,
-            facebook: state.facebook,
-            telegram: state.telegram,
-            rules: state.rules,
-            lastUpdated: state.lastUpdated,
-            history: state.history
+            rates: state.rates, facebook: state.facebook, telegram: state.telegram,
+            rules: state.rules, lastUpdated: state.lastUpdated, history: state.history
           })
         });
-        msg.textContent = res.ok ? "JSONBin သို့ တင်ပြီးပါပြီ။" : "JSONBin Push မအောင်မြင်ပါ။";
-      } catch {
-        msg.textContent = "Network error ဖြစ်နေပါသည်။";
-      }
+        if (res.ok) {
+          msg.textContent = "JSONBin သို့ တင်ပြီးပါပြီ။ လူတိုင်း ဈေးအသစ်မြင်နိုင်ပါပြီ။";
+          document.getElementById("syncStatus").textContent = "JSONBin Synced";
+        } else {
+          msg.textContent = "JSONBin Push မအောင်မြင်ပါ။";
+        }
+      } catch { msg.textContent = "Network error ဖြစ်နေပါသည်။"; }
     });
 
-    document.getElementById("pullBinBtn").addEventListener("click", async () => {
-      const msg = document.getElementById("saveMsg");
-      if (!state.binId || !state.binKey) {
-        msg.textContent = "Bin ID နဲ့ Master Key အရင်ထည့်ပါ။";
-        return;
-      }
+    document.getElementById("pullBtn").addEventListener("click", async () => {
+      const msg = document.getElementById("adminMsg");
+      if (!state.binId) return (msg.textContent = "Bin ID အရင်ထည့်ပါ။");
+      const headers = state.binKey ? { "X-Master-Key": state.binKey } : {};
       try {
-        const res = await fetch(`https://api.jsonbin.io/v3/b/${state.binId}/latest`, {
-          headers: { "X-Master-Key": state.binKey }
-        });
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${state.binId}/latest`, { headers });
         const data = await res.json();
         if (res.ok && data.record) {
-          state.rates = { ...state.rates, ...(data.record.rates || {}) };
+          PAIRS_ORDER.forEach(k => {
+            if (data.record.rates && data.record.rates[k] !== undefined) state.rates[k] = data.record.rates[k];
+          });
           state.facebook = data.record.facebook ?? state.facebook;
           state.telegram = data.record.telegram ?? state.telegram;
           state.rules = data.record.rules ?? state.rules;
           state.lastUpdated = data.record.lastUpdated ?? state.lastUpdated;
           state.history = Array.isArray(data.record.history) ? data.record.history : state.history;
           saveState();
-          renderPublic();
-          renderAdminInputs();
+          renderAll();
+          renderAdminForm();
           msg.textContent = "JSONBin မှ ဆွဲယူပြီးပါပြီ။";
-        } else {
-          msg.textContent = "JSONBin Pull မအောင်မြင်ပါ။";
-        }
-      } catch {
-        msg.textContent = "Network error ဖြစ်နေပါသည်။";
-      }
+        } else msg.textContent = "JSONBin Pull မအောင်မြင်ပါ။";
+      } catch { msg.textContent = "Network error ဖြစ်နေပါသည်။"; }
     });
 
     document.getElementById("calcPair").addEventListener("change", updateCalc);
     document.getElementById("calcAmount").addEventListener("input", updateCalc);
     document.getElementById("refreshCryptoBtn").addEventListener("click", fetchCrypto);
 
-    renderPublic();
+    renderAll();
+    autoPullPublicBin();
   </script>
 </body>
 </html>
